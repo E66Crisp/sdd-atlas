@@ -7,7 +7,7 @@
 ## 变更包结构
 
 ```
-docs/sdd/changes/{change-id}/
+docs/atlas/changes/{change-id}/
 ├── proposal.md
 ├── tasks.md
 └── design.md   # 可选

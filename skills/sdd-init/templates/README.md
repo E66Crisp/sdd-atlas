@@ -1,19 +1,19 @@
 # SDD scaffold 模板
 
-初始化 `docs/sdd/` 时，以本目录下文件为结构和措辞参考。Agent 应结合 codebase 探测结果填充内容，不要原样复制占位符。
+初始化 `docs/atlas/` 时，以本目录下文件为结构和措辞参考。Agent 应结合 codebase 探测结果填充内容，不要原样复制占位符。
 
 ## 文件映射
 
 | 模板 | 目标路径 |
 |------|----------|
-| `config.yaml` | `docs/sdd/config.yaml` |
-| `index.md` | `docs/sdd/index.md` |
-| `architecture/tech-stack.md` | `docs/sdd/architecture/tech-stack.md` |
-| `architecture/directory-map.md` | `docs/sdd/architecture/directory-map.md` |
-| `rules/index.md` | `docs/sdd/rules/index.md` |
-| `components/index.md` | `docs/sdd/components/index.md` |
-| `domains/index.md` | `docs/sdd/domains/index.md` |
-| `changes/README.md` | `docs/sdd/changes/README.md` |
+| `config.yaml` | `docs/atlas/config.yaml` |
+| `index.md` | `docs/atlas/index.md` |
+| `architecture/tech-stack.md` | `docs/atlas/architecture/tech-stack.md` |
+| `architecture/directory-map.md` | `docs/atlas/architecture/directory-map.md` |
+| `rules/index.md` | `docs/atlas/rules/index.md` |
+| `components/index.md` | `docs/atlas/components/index.md` |
+| `domains/index.md` | `docs/atlas/domains/index.md` |
+| `changes/README.md` | `docs/atlas/changes/README.md` |
 
 ## 不在 init 模板中
 

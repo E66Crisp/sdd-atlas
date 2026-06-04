@@ -1,6 +1,6 @@
 ---
 name: sdd-maintenance
-description: 维护项目的软件设计文档（SDD）工作流。用于修改已有 SDD 覆盖的代码、更新 docs/sdd、同步实现变更到 SDD、创建或扩展业务 domain、管理 changes 变更包、处理原型驱动改造，或当用户提到 SDD、设计文档、架构文档、changelog、decisions、文档同步时使用。
+description: 维护项目的软件设计文档（SDD）工作流。用于修改已有 SDD 覆盖的代码、更新 docs/atlas、同步实现变更到 SDD、创建或扩展业务 domain、管理 changes 变更包、处理原型驱动改造，或当用户提到 SDD、设计文档、架构文档、changelog、decisions、文档同步时使用。
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 ## 目的
 
-保持代码实现和 `docs/sdd` 一致。改代码前先读相关 SDD；改完后同步受影响的 SDD 文件。
+保持代码实现和 `docs/atlas` 一致。改代码前先读相关 SDD；改完后同步受影响的 SDD 文件。
 
-新项目或尚无 `docs/sdd/` 时，先使用 `sdd-init`，不要在本 Skill 中从零 invent 目录结构。
+新项目或尚无 `docs/atlas/` 时，先使用 `sdd-init`，不要在本 Skill 中从零 invent 目录结构。
 
 ## 第一步：判定改造规模（必做）
 

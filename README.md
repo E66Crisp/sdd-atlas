@@ -4,8 +4,8 @@
 
 | Skill | 用途 |
 |-------|------|
-| `sdd-init` | 在新项目或尚无 `docs/sdd/` 的仓库中生成 SDD 文档骨架 |
-| `sdd-maintenance` | 改代码前后同步 `docs/sdd/` 设计文档 |
+| `sdd-init` | 在新项目或尚无 `docs/atlas/` 的仓库中生成 SDD 文档骨架 |
+| `sdd-maintenance` | 改代码前后同步 `docs/atlas/` 设计文档 |
 | `sdd-validate` | 校验 SDD 结构与链接是否对齐（不校验业务内容） |
 
 ## 安装
@@ -59,10 +59,10 @@ npx skills remove sdd-init sdd-maintenance sdd-validate -y
 ## 工作流
 
 ```
-新项目 / 无 docs/sdd
+新项目 / 无 docs/atlas
         │
         ▼
-   sdd-init ──► docs/sdd/ 骨架 + Planned domains
+   sdd-init ──► docs/atlas/ 骨架 + Planned domains
         │
         ▼
   日常改代码 ◄── sdd-maintenance

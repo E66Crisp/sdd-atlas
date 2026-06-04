@@ -6,7 +6,7 @@ TODO: 列出仓库顶层目录及职责，例如：
 
 - `pages/`: 路由页面
 - `components/`: 跨页面复用组件，见 [公共组件](../components/index.md)
-- `docs/sdd/`: SDD 文档
+- `docs/atlas/`: 项目 Atlas 设计文档
 
 ## Page directories
 

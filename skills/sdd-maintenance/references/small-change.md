@@ -27,7 +27,7 @@
 | 公共组件行为变化 | 见 [components.md](components.md) |
 
 5. **不建 changelog**：接口参数、字段、小逻辑调整默认不写 changelog。
-6. **更新索引**：在 `domains/{domain}/index.md` 的 Pages 登记；该页首次纳入 SDD 时，视情况在 `docs/sdd/index.md`「当前已整理的范围」补一行。
+6. **更新索引**：在 `domains/{domain}/index.md` 的 Pages 登记；该页首次纳入 SDD 时，视情况在 `docs/atlas/index.md`「当前已整理的范围」补一行。
 
 ## 首次建档
 

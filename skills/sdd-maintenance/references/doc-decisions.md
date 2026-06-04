@@ -18,7 +18,7 @@
 
 ## 何时新建 rules
 
-新建 `docs/sdd/rules/{name}.md` 并在 `rules/index.md` 登记，当且仅当：
+新建 `docs/atlas/rules/{name}.md` 并在 `rules/index.md` 登记，当且仅当：
 
 - 至少两个页面或组件遵循同一约定
 - 约定长期有效
@@ -28,13 +28,13 @@
 
 ## SDD 结构规则
 
-- `docs/sdd/index.md`：稳定入口，保持精简
-- `docs/sdd/config.yaml`：项目级配置，Skill 优先读它
-- `docs/sdd/domains/index.md`：导航到业务领域
+- `docs/atlas/index.md`：稳定入口，保持精简
+- `docs/atlas/config.yaml`：项目级配置，Skill 优先读它
+- `docs/atlas/domains/index.md`：导航到业务领域
 - 领域文档：页面级行为和数据流
-- `docs/sdd/components/index.md`：公共组件目录、职责、归属
+- `docs/atlas/components/index.md`：公共组件目录、职责、归属
 - changelog / decisions：放在对应 **业务领域内**，不在全局 architecture 下
-- 进行中改造：`docs/sdd/changes/`；完成后 archive 到领域文档
+- 进行中改造：`docs/atlas/changes/`；完成后 archive 到领域文档
 - 产品原型：对应业务页面目录下
 - 页面文档描述 **当前** 系统；旧细节进 changelog，不在页面文档堆积
 - `architecture/`：不含页面特定运行时、数据流或迭代记录

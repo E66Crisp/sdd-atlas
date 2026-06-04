@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * SDD structural validator — zero runtime dependencies.
- * Usage: node check-sdd.js [--root DIR] [--sdd REL_PATH]
+ * Usage: node check-sdd.js [--root DIR] [--atlas REL_PATH]
  */
 
 import fs from 'fs';
@@ -14,7 +14,7 @@ interface Issue {
 
 interface ParsedArgs {
   root: string;
-  sddRel: string;
+  atlasRel: string;
 }
 
 const fails: Issue[] = [];
@@ -35,15 +35,15 @@ function pass(message: string): void {
 
 function parseArgs(argv: string[]): ParsedArgs {
   let root = process.cwd();
-  let sdd = 'docs/sdd';
+  let atlas = 'docs/atlas';
 
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
-      console.log(`Usage: node check-sdd.js [--root DIR] [--sdd REL_PATH]
+      console.log(`Usage: node check-sdd.js [--root DIR] [--atlas REL_PATH]
 
-  --root   Repository root (default: cwd)
-  --sdd    SDD directory relative to root (default: docs/sdd)
+  --root    Repository root (default: cwd)
+  --atlas   Atlas directory relative to root (default: docs/atlas)
 
 Exit code: 0 if no fail, 1 if any fail`);
       process.exit(0);
@@ -52,13 +52,13 @@ Exit code: 0 if no fail, 1 if any fail`);
       root = argv[++i];
       continue;
     }
-    if (arg === '--sdd' && argv[i + 1]) {
-      sdd = argv[++i];
+    if (arg === '--atlas' && argv[i + 1]) {
+      atlas = argv[++i];
       continue;
     }
   }
 
-  return { root: path.resolve(root), sddRel: sdd.replace(/\\/g, '/') };
+  return { root: path.resolve(root), atlasRel: atlas.replace(/\\/g, '/') };
 }
 
 function existsFile(p: string): boolean {
@@ -393,7 +393,7 @@ function checkConfigDirectories(repoRoot: string, sddRoot: string): void {
   }
   let warnCount = 0;
   for (const [key, value] of Object.entries(dirs)) {
-    if (key === 'sdd') continue;
+    if (key === 'atlas') continue;
     const target = path.resolve(repoRoot, value);
     if (!existsDir(target) && !existsFile(target)) {
       warn('config', `directories.${key}: ${value} 在仓库中不存在`);
@@ -403,9 +403,9 @@ function checkConfigDirectories(repoRoot: string, sddRoot: string): void {
   if (warnCount === 0) pass('config.yaml directories 路径存在');
 }
 
-function printReport(sddRel: string): void {
+function printReport(atlasRel: string): void {
   console.log('# SDD 结构校验报告\n');
-  console.log(`**SDD 路径:** \`${sddRel}\``);
+  console.log(`**Atlas 路径:** \`${atlasRel}\``);
   console.log('**范围:** 仅结构；未校验业务内容与源码一致性\n');
   console.log('## 摘要');
   console.log(`- pass: ${passes.length} | fail: ${fails.length} | warn: ${warns.length}\n`);
@@ -434,26 +434,26 @@ function printReport(sddRel: string): void {
 }
 
 function main(): void {
-  const { root, sddRel } = parseArgs(process.argv);
-  const sddRoot = path.join(root, sddRel);
+  const { root, atlasRel } = parseArgs(process.argv);
+  const atlasRoot = path.join(root, atlasRel);
 
-  if (!existsDir(sddRoot)) {
-    console.error(`SDD 目录不存在: ${sddRoot}`);
-    console.error('请先运行 sdd-init 或检查 --root / --sdd 参数。');
+  if (!existsDir(atlasRoot)) {
+    console.error(`Atlas 目录不存在: ${atlasRoot}`);
+    console.error('请先运行 sdd-init 或检查 --root / --atlas 参数。');
     process.exit(1);
   }
 
-  checkSkeleton(sddRoot);
-  checkIndexReferences(sddRoot);
-  checkOrphans(sddRoot);
-  checkDomains(sddRoot);
-  checkChanges(sddRoot);
-  checkIndexFiles(sddRoot, 'rules/index.md', 'rules');
-  checkIndexFiles(sddRoot, 'components/index.md', 'components');
-  checkAllMarkdownLinks(sddRoot);
-  checkConfigDirectories(root, sddRoot);
+  checkSkeleton(atlasRoot);
+  checkIndexReferences(atlasRoot);
+  checkOrphans(atlasRoot);
+  checkDomains(atlasRoot);
+  checkChanges(atlasRoot);
+  checkIndexFiles(atlasRoot, 'rules/index.md', 'rules');
+  checkIndexFiles(atlasRoot, 'components/index.md', 'components');
+  checkAllMarkdownLinks(atlasRoot);
+  checkConfigDirectories(root, atlasRoot);
 
-  printReport(sddRel);
+  printReport(atlasRel);
   process.exit(fails.length > 0 ? 1 : 0);
 }
 

@@ -12,4 +12,4 @@
 - 只服务单个页面或单个业务区域的组件放在对应页面目录下
 - 偏展示型卡片和小型 UI building blocks 优先放在 `widgets/`（若项目有此目录）
 
-具体路径以 `docs/sdd/config.yaml` 为准。
+具体路径以 `docs/atlas/config.yaml` 为准。

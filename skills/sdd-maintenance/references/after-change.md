@@ -23,7 +23,7 @@
 
 ### 索引链接（必做，禁止孤立文档）
 
-SDD 是**从 `docs/sdd/index.md` 逐级链出**的导航网。本次**新建或 archive 产出**的任何文档，都必须能在索引链上追溯到入口；漏登记视为未完成。
+SDD 是**从 `docs/atlas/index.md` 逐级链出**的导航网。本次**新建或 archive 产出**的任何文档，都必须能在索引链上追溯到入口；漏登记视为未完成。
 
 **登记对照表：**
 
@@ -36,9 +36,9 @@ SDD 是**从 `docs/sdd/index.md` 逐级链出**的导航网。本次**新建或 
 | 原型 HTML（`domains/{domain}/{page}/`） | `domains/{domain}/index.md` → **Prototypes**，并在对应 `{page}.md` 说明映射 |
 | `rules/{name}.md` | `rules/index.md` |
 | 公共组件条目 | `components/index.md` |
-| `architecture/*.md`（新建时） | `docs/sdd/index.md` → **References**，必要时 `architecture/` 内互链 |
+| `architecture/*.md`（新建时） | `docs/atlas/index.md` → **References**，必要时 `architecture/` 内互链 |
 | 变更包 `changes/{change-id}/` | `changes/README.md` → **Active changes**（链到 `proposal.md`） |
-| 页面 / 领域**首次**纳入 SDD | 视情况在 `docs/sdd/index.md` →「当前已整理的范围」补一行 |
+| 页面 / 领域**首次**纳入 SDD | 视情况在 `docs/atlas/index.md` →「当前已整理的范围」补一行 |
 
 **Archive 后额外检查（中等及以上）：**
 
@@ -50,7 +50,7 @@ SDD 是**从 `docs/sdd/index.md` 逐级链出**的导航网。本次**新建或 
 
 ```
 - [ ] 本次新建的每个 SDD 文件，均在上表「必须登记到」处有可点击链接
-- [ ] 从 docs/sdd/index.md 出发，能沿链接走到本次改动的页面/domain/changelog
+- [ ] 从 docs/atlas/index.md 出发，能沿链接走到本次改动的页面/domain/changelog
 - [ ] 不存在「磁盘上有 md/html，但任一 index 均未引用」的文件
 - [ ] 双向链接合理：页面文档 Source files 指向源码；index 指向页面文档
 ```
