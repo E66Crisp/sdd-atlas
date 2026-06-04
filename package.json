@@ -1,0 +1,11 @@
+{
+  "name": "sdd-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "bin": {
+    "sdd-validate": "./skills/sdd-validate/scripts/check-sdd.mjs"
+  },
+  "scripts": {
+    "validate": "node skills/sdd-validate/scripts/check-sdd.mjs"
+  }
+}

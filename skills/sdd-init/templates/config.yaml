@@ -1,0 +1,29 @@
+# SDD project config
+
+# 项目级 SDD 配置。Skill 维护文档前先读此文件；初始化时由 sdd-init 根据 codebase 生成。
+
+project:
+  name: TODO
+  type: TODO          # 如 uni-app、vue-web、node-api
+  platform: TODO      # 如 mp-weixin、h5
+
+context: |
+  TODO: 一两段项目摘要，说明核心业务场景与技术特点。
+
+directories:
+  pages: pages/
+  shared_components: components/
+  widgets: widgets/   # 若无则删除此行
+  static: static/
+  styles: styles/
+  sdd: docs/sdd/
+
+documentation:
+  page_registry: pages.json   # 若无则改为实际路由注册文件
+  prototype_conversion: null  # 如 "1px = 2rpx"，无原型约定则保持 null
+
+rules:
+  components:
+    shared: components/
+    page_local_pattern: pages/*/compolents/  # 按项目实际命名调整
+    widgets: widgets/
