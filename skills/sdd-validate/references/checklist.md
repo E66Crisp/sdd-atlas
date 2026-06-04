@@ -1,10 +1,10 @@
 # 结构校验清单
 
-与 `scripts/check-sdd.mjs` 一致。**优先运行脚本**，本文件供对照，不必由 Agent 手工逐项扫描。
+与 `scripts/dist/check-sdd.js` 一致（源码 `scripts/check-sdd.ts`）。**优先运行脚本**，本文件供对照，不必由 Agent 手工逐项扫描。
 
 ```bash
 npm run validate
-# 或 node .agents/skills/sdd-validate/scripts/check-sdd.mjs
+# 或 node .agents/skills/sdd-validate/scripts/dist/check-sdd.js
 ```
 
 ## 检查项

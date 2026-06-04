@@ -1,39 +1,46 @@
 #!/usr/bin/env node
 /**
- * SDD structural validator — zero dependencies.
- * Usage: node check-sdd.mjs [--root DIR] [--sdd REL_PATH]
+ * SDD structural validator — zero runtime dependencies.
+ * Usage: node check-sdd.js [--root DIR] [--sdd REL_PATH]
  */
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+interface Issue {
+  category: string;
+  message: string;
+}
 
-const fails = [];
-const warns = [];
-const passes = [];
+interface ParsedArgs {
+  root: string;
+  sddRel: string;
+}
 
-function fail(category, message) {
+const fails: Issue[] = [];
+const warns: Issue[] = [];
+const passes: string[] = [];
+
+function fail(category: string, message: string): void {
   fails.push({ category, message });
 }
 
-function warn(category, message) {
+function warn(category: string, message: string): void {
   warns.push({ category, message });
 }
 
-function pass(message) {
+function pass(message: string): void {
   passes.push(message);
 }
 
-function parseArgs(argv) {
+function parseArgs(argv: string[]): ParsedArgs {
   let root = process.cwd();
   let sdd = 'docs/sdd';
 
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
-      console.log(`Usage: node check-sdd.mjs [--root DIR] [--sdd REL_PATH]
+      console.log(`Usage: node check-sdd.js [--root DIR] [--sdd REL_PATH]
 
   --root   Repository root (default: cwd)
   --sdd    SDD directory relative to root (default: docs/sdd)
@@ -54,7 +61,7 @@ Exit code: 0 if no fail, 1 if any fail`);
   return { root: path.resolve(root), sddRel: sdd.replace(/\\/g, '/') };
 }
 
-function existsFile(p) {
+function existsFile(p: string): boolean {
   try {
     return fs.statSync(p).isFile();
   } catch {
@@ -62,7 +69,7 @@ function existsFile(p) {
   }
 }
 
-function existsDir(p) {
+function existsDir(p: string): boolean {
   try {
     return fs.statSync(p).isDirectory();
   } catch {
@@ -70,7 +77,7 @@ function existsDir(p) {
   }
 }
 
-function readText(p) {
+function readText(p: string): string | null {
   try {
     return fs.readFileSync(p, 'utf8');
   } catch {
@@ -78,24 +85,24 @@ function readText(p) {
   }
 }
 
-function extractMarkdownLinks(content) {
-  const links = [];
+function extractMarkdownLinks(content: string): string[] {
+  const links: string[] = [];
   const re = /\[([^\]]*)\]\(([^)]+)\)/g;
-  let m;
+  let m: RegExpExecArray | null;
   while ((m = re.exec(content)) !== null) {
     links.push(m[2].trim());
   }
   return links;
 }
 
-function resolveLink(fromFile, link) {
+function resolveLink(fromFile: string, link: string): string | null {
   if (!link || /^https?:\/\//i.test(link) || /^mailto:/i.test(link)) return null;
   const target = link.split('#')[0].trim();
   if (!target) return null;
   return path.normalize(path.join(path.dirname(fromFile), target));
 }
 
-function sectionBody(content, heading) {
+function sectionBody(content: string, heading: string): string {
   const lines = content.split('\n');
   let start = -1;
   for (let i = 0; i < lines.length; i++) {
@@ -105,7 +112,7 @@ function sectionBody(content, heading) {
     }
   }
   if (start < 0) return '';
-  const out = [];
+  const out: string[] = [];
   for (let i = start; i < lines.length; i++) {
     if (/^##\s+/.test(lines[i])) break;
     out.push(lines[i]);
@@ -113,8 +120,8 @@ function sectionBody(content, heading) {
   return out.join('\n');
 }
 
-function listRecursive(dir, filterFn) {
-  const out = [];
+function listRecursive(dir: string, filterFn: (p: string) => boolean): string[] {
+  const out: string[] = [];
   if (!existsDir(dir)) return out;
   for (const name of fs.readdirSync(dir)) {
     const full = path.join(dir, name);
@@ -129,14 +136,14 @@ function listRecursive(dir, filterFn) {
   return out;
 }
 
-function rel(fromRoot, abs) {
+function rel(fromRoot: string, abs: string): string {
   return path.relative(fromRoot, abs).replace(/\\/g, '/');
 }
 
-function parseConfigDirectories(configPath) {
+function parseConfigDirectories(configPath: string): Record<string, string> {
   const text = readText(configPath);
   if (!text) return {};
-  const dirs = {};
+  const dirs: Record<string, string> = {};
   let inBlock = false;
   for (const line of text.split('\n')) {
     if (/^directories:\s*$/.test(line)) {
@@ -147,7 +154,7 @@ function parseConfigDirectories(configPath) {
       if (/^\S/.test(line) && !/^\s/.test(line)) break;
       const m = line.match(/^\s+(\w+):\s*(.+?)\s*$/);
       if (m) {
-        let val = m[2].replace(/\s+#.*$/, '').trim().replace(/^["']|["']$/g, '');
+        const val = m[2].replace(/\s+#.*$/, '').trim().replace(/^["']|["']$/g, '');
         dirs[m[1]] = val;
       }
     }
@@ -155,14 +162,13 @@ function parseConfigDirectories(configPath) {
   return dirs;
 }
 
-function isArchivePath(sddRoot, absPath) {
-  const relPath = rel(sddRoot, absPath);
-  return relPath.startsWith('changes/archive/');
+function isArchivePath(sddRoot: string, absPath: string): boolean {
+  return rel(sddRoot, absPath).startsWith('changes/archive/');
 }
 
-function collectReachable(sddRoot, entryFiles) {
-  const reachable = new Set();
-  const queue = [];
+function collectReachable(sddRoot: string, entryFiles: string[]): Set<string> {
+  const reachable = new Set<string>();
+  const queue: string[] = [];
 
   for (const f of entryFiles) {
     if (existsFile(f)) {
@@ -173,6 +179,7 @@ function collectReachable(sddRoot, entryFiles) {
 
   while (queue.length) {
     const current = queue.pop();
+    if (!current) continue;
     const text = readText(current);
     if (!text) continue;
     for (const link of extractMarkdownLinks(text)) {
@@ -195,7 +202,7 @@ function collectReachable(sddRoot, entryFiles) {
   return reachable;
 }
 
-function checkSkeleton(sddRoot) {
+function checkSkeleton(sddRoot: string): void {
   const required = [
     'index.md',
     'config.yaml',
@@ -217,7 +224,7 @@ function checkSkeleton(sddRoot) {
   if (ok) pass('骨架文件齐全');
 }
 
-function checkIndexReferences(sddRoot) {
+function checkIndexReferences(sddRoot: string): void {
   const indexPath = path.join(sddRoot, 'index.md');
   const text = readText(indexPath);
   if (!text) {
@@ -237,7 +244,7 @@ function checkIndexReferences(sddRoot) {
   if (ok) pass('index.md References 可达');
 }
 
-function checkOrphans(sddRoot) {
+function checkOrphans(sddRoot: string): void {
   const entries = [
     path.join(sddRoot, 'index.md'),
     path.join(sddRoot, 'domains/index.md'),
@@ -257,14 +264,14 @@ function checkOrphans(sddRoot) {
   for (const f of [...allMd, ...allHtml]) {
     if (isArchivePath(sddRoot, f)) continue;
     if (!reachable.has(path.normalize(f))) {
-      fail('孤立文档', rel(sddRoot, f) + ' 未从 index 链可达');
+      fail('孤立文档', `${rel(sddRoot, f)} 未从 index 链可达`);
       orphanCount++;
     }
   }
   if (orphanCount === 0) pass('无孤立文档（archive 除外）');
 }
 
-function checkDomains(sddRoot) {
+function checkDomains(sddRoot: string): void {
   const domainsIndex = path.join(sddRoot, 'domains/index.md');
   const text = readText(domainsIndex);
   if (!text) {
@@ -274,7 +281,7 @@ function checkDomains(sddRoot) {
 
   const currentBody = sectionBody(text, 'Current domains');
   const plannedBody = sectionBody(text, 'Planned domains');
-  const indexText = currentBody + '\n' + plannedBody;
+  const indexText = `${currentBody}\n${plannedBody}`;
 
   for (const link of extractMarkdownLinks(currentBody)) {
     const resolved = resolveLink(domainsIndex, link);
@@ -292,13 +299,15 @@ function checkDomains(sddRoot) {
     const hasContent = fs.readdirSync(domainPath).some((n) => n !== 'index.md' || existsFile(domainIndex));
     if (!hasContent && !existsFile(domainIndex)) continue;
 
-    const mentioned = indexText.includes(ent.name) || extractMarkdownLinks(indexText).some((l) => l.includes(ent.name));
+    const mentioned =
+      indexText.includes(ent.name) || extractMarkdownLinks(indexText).some((l) => l.includes(ent.name));
     if (!mentioned && existsFile(domainIndex)) {
       warn('domains', `domains/${ent.name}/ 未在 domains/index.md 的 Current/Planned 中提及`);
     }
 
     if (!existsFile(domainIndex)) continue;
     const diText = readText(domainIndex);
+    if (!diText) continue;
     for (const heading of ['Pages', 'Changelog', 'Decisions', 'Prototypes']) {
       const body = sectionBody(diText, heading);
       for (const link of extractMarkdownLinks(body)) {
@@ -313,7 +322,7 @@ function checkDomains(sddRoot) {
   pass('domains 索引已检查');
 }
 
-function checkChanges(sddRoot) {
+function checkChanges(sddRoot: string): void {
   const readme = path.join(sddRoot, 'changes/README.md');
   const text = readText(readme);
   if (!text) {
@@ -341,7 +350,7 @@ function checkChanges(sddRoot) {
   pass('changes Active 已检查');
 }
 
-function checkIndexFiles(sddRoot, relPath, label) {
+function checkIndexFiles(sddRoot: string, relPath: string, label: string): void {
   const indexPath = path.join(sddRoot, relPath);
   const text = readText(indexPath);
   if (!text) {
@@ -357,11 +366,12 @@ function checkIndexFiles(sddRoot, relPath, label) {
   }
 }
 
-function checkAllMarkdownLinks(sddRoot) {
+function checkAllMarkdownLinks(sddRoot: string): void {
   const mdFiles = listRecursive(sddRoot, (p) => p.endsWith('.md'));
   let broken = 0;
   for (const file of mdFiles) {
     const text = readText(file);
+    if (!text) continue;
     for (const link of extractMarkdownLinks(text)) {
       const resolved = resolveLink(file, link);
       if (!resolved) continue;
@@ -374,7 +384,7 @@ function checkAllMarkdownLinks(sddRoot) {
   if (broken === 0) pass('Markdown 相对链接可达');
 }
 
-function checkConfigDirectories(repoRoot, sddRoot) {
+function checkConfigDirectories(repoRoot: string, sddRoot: string): void {
   const configPath = path.join(sddRoot, 'config.yaml');
   const dirs = parseConfigDirectories(configPath);
   if (Object.keys(dirs).length === 0) {
@@ -393,7 +403,7 @@ function checkConfigDirectories(repoRoot, sddRoot) {
   if (warnCount === 0) pass('config.yaml directories 路径存在');
 }
 
-function printReport(sddRel) {
+function printReport(sddRel: string): void {
   console.log('# SDD 结构校验报告\n');
   console.log(`**SDD 路径:** \`${sddRel}\``);
   console.log('**范围:** 仅结构；未校验业务内容与源码一致性\n');
@@ -423,7 +433,7 @@ function printReport(sddRel) {
   }
 }
 
-function main() {
+function main(): void {
   const { root, sddRel } = parseArgs(process.argv);
   const sddRoot = path.join(root, sddRel);
 

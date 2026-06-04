@@ -19,8 +19,8 @@ disable-model-invocation: true
 ```bash
 npm run validate
 npx sdd-validate
-node .agents/skills/sdd-validate/scripts/check-sdd.mjs
-node skills/sdd-validate/scripts/check-sdd.mjs   # 本仓库开发时
+node .agents/skills/sdd-validate/scripts/dist/check-sdd.js
+node skills/sdd-validate/scripts/dist/check-sdd.js   # 本仓库开发时（需 npm run build）
 ```
 
 可选参数：`--root <仓库根>` `--sdd <相对路径，默认 docs/sdd>`

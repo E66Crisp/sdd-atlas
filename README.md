@@ -40,8 +40,10 @@ npm run validate
 # 或
 npx sdd-validate
 # 或（安装后常见路径）
-node .agents/skills/sdd-validate/scripts/check-sdd.mjs
+node .agents/skills/sdd-validate/scripts/dist/check-sdd.js
 ```
+
+修改 `check-sdd.ts` 后执行 `npm run build` 重新编译。
 
 ## 更新与卸载
 
@@ -87,7 +89,9 @@ skills/
     ├── SKILL.md
     ├── references/
     └── scripts/
-        └── check-sdd.mjs
+        ├── check-sdd.ts
+        └── dist/
+            └── check-sdd.js
 ```
 
 ## License

@@ -2,10 +2,16 @@
   "name": "sdd-atlas",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "bin": {
-    "sdd-validate": "./skills/sdd-validate/scripts/check-sdd.mjs"
+    "sdd-validate": "./skills/sdd-validate/scripts/dist/check-sdd.js"
   },
   "scripts": {
-    "validate": "node skills/sdd-validate/scripts/check-sdd.mjs"
+    "build": "tsc -p skills/sdd-validate/scripts/tsconfig.json",
+    "validate": "node skills/sdd-validate/scripts/dist/check-sdd.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3"
   }
 }
